@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Zenith Scholars (CHEM 102)</title>
+    <meta name="description" content="Zenith Empire Academic Series — CHEM 102 Study App for FUAHSE 100-level students" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />
+    <meta name="theme-color" content="#0A0F1D" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Zenith CHEM 102" />
+    <script type="module" crossorigin src="index-COsfSkm_.js"></script>
+    <link rel="stylesheet" crossorigin href="index-DdQxFBPv.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch((err) => {
+            console.warn("Service worker registration failed:", err);
+          });
+        });
+      }
+
+      let deferredInstallPrompt = null;
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+        const overlay = document.getElementById("zenith-install-overlay");
+        if (overlay) overlay.style.display = "flex";
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        const overlay = document.getElementById("zenith-install-overlay");
+        const installBtn = document.getElementById("zenith-install-confirm");
+        const cancelBtn = document.getElementById("zenith-install-cancel");
+        if (!overlay) return;
+
+        installBtn.addEventListener("click", () => {
+          if (!deferredInstallPrompt) {
+            overlay.style.display = "none";
+            return;
+          }
+          installBtn.textContent = "Opening...";
+          installBtn.disabled = true;
+          const promptEvent = deferredInstallPrompt;
+          deferredInstallPrompt = null;
+          promptEvent.prompt();
+          promptEvent.userChoice.finally(() => {
+            overlay.style.display = "none";
+            installBtn.textContent = "Install";
+            installBtn.disabled = false;
+          });
+        });
+
+        cancelBtn.addEventListener("click", () => {
+          overlay.style.display = "none";
+        });
+      });
+
+      window.addEventListener("appinstalled", () => {
+        const overlay = document.getElementById("zenith-install-overlay");
+        if (overlay) overlay.style.display = "none";
+      });
+    </script>
+    <div id="zenith-install-overlay" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.5); align-items:flex-end; justify-content:center; font-family:sans-serif;">
+      <div style="width:100%; max-width:480px; background:#111828; border-radius:20px 20px 0 0; padding:24px 20px 28px; box-shadow:0 -4px 24px rgba(0,0,0,0.5); animation:zenithSlideUp 0.25s ease-out;">
+        <div style="width:36px; height:4px; background:#333; border-radius:2px; margin:0 auto 20px;"></div>
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
+          <img src="./icon-192.png" alt="Zenith" style="width:56px; height:56px; border-radius:14px; flex-shrink:0;">
+          <div>
+            <div style="color:#fff; font-weight:700; font-size:16px;">Zenith Scholars</div>
+            <div style="color:#8A93A8; font-size:13px; margin-top:2px;">CHEM 102 Portal</div>
+          </div>
+        </div>
+        <div style="color:#B8C0D4; font-size:13.5px; line-height:1.5; margin-bottom:22px;">
+          Install this app on your device for faster access, offline study materials, and a full-screen distraction-free experience.
+        </div>
+        <div style="display:flex; gap:12px;">
+          <button id="zenith-install-cancel" style="flex:1; background:transparent; border:1px solid #2A3346; color:#B8C0D4; font-weight:600; font-size:14.5px; padding:13px 0; border-radius:12px;">Not now</button>
+          <button id="zenith-install-confirm" style="flex:1.4; background:#E8A820; border:none; color:#080C14; font-weight:700; font-size:14.5px; padding:13px 0; border-radius:12px;">Install</button>
+        </div>
+      </div>
+    </div>
+    <style>
+      @keyframes zenithSlideUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+    </style>
+  </body>
+</html>
+
